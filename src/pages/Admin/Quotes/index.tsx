@@ -78,7 +78,11 @@ const index = () => {
 	return (
 		<>
 			{previewQuote && (
-				<Overlay open={!!previewQuote} onClose={() => setPreviewQuote(null)}>
+				<Overlay
+					open={!!previewQuote}
+					onClose={() => setPreviewQuote(null)}
+					classNames="p-0"
+				>
 					<QuotePreview
 						quote={previewQuote}
 						onClose={() => setPreviewQuote(null)}

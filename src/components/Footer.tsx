@@ -26,7 +26,7 @@ const footerLinks = {
 		"Construction",
 		"Mining",
 	],
-	Company: ["About Us", "Projects", "Certifications", "Careers", "Contact"],
+	About: ["Company", "Projects", "Certifications", "Careers", "Contact"],
 };
 
 export default function Footer() {

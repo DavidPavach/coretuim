@@ -235,21 +235,34 @@ const QuoteForm = ({
 							/>
 						</Field>
 						<Field label="Currency">
-							<Select
-								value={form.currency}
-								onValueChange={(v) => set("currency", v)}
-							>
-								<SelectTrigger className="bg-muted w-full h-10">
-									<SelectValue />
-								</SelectTrigger>
-								<SelectContent>
-									{["USD", "EUR", "GBP", "AED", "SAR"].map((c) => (
-										<SelectItem key={c} value={c}>
-											{c}
-										</SelectItem>
+							<div className="space-y-2">
+								<Input
+									type="text"
+									value={form.currency}
+									onChange={(e) =>
+										set("currency", e.target.value.toUpperCase())
+									}
+									placeholder="Enter currency (e.g. USD, CAD, EUR)"
+									className="bg-muted px-3 py-2 rounded-md w-full h-10"
+								/>
+
+								<div className="flex flex-wrap gap-2">
+									{["USD", "EUR", "GBP", "AED", "SAR"].map((currency) => (
+										<button
+											key={currency}
+											type="button"
+											onClick={() => set("currency", currency)}
+											className={`px-3 py-1 rounded-md text-[11px] cursor-pointer md:text-xs xl:text-sm transition-colors ${
+												form.currency === currency
+													? "bg-primary text-primary-foreground"
+													: "bg-muted hover:bg-muted/80"
+											}`}
+										>
+											{currency}
+										</button>
 									))}
-								</SelectContent>
-							</Select>
+								</div>
+							</div>
 						</Field>
 					</div>
 				</div>

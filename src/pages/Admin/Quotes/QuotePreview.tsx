@@ -1,4 +1,6 @@
 import { CloseSquare, Printer } from "iconsax-reactjs";
+import { useRef } from "react";
+import { useReactToPrint } from "react-to-print";
 import { Button } from "#/components/ui/button";
 import { statusConfig } from "#/enum";
 
@@ -14,15 +16,22 @@ const QuotePreview = ({
 		0,
 	);
 
+	const printRef = useRef<HTMLDivElement>(null);
+
+	const handlePrint = useReactToPrint({
+		contentRef: printRef,
+		documentTitle: quote.quoteNumber,
+	});
+
 	return (
 		<main>
 			{/* Toolbar */}
-			<header className="-top-4 z-5 sticky flex justify-between items-center bg-white dark:bg-black py-3 border-border border-b w-full">
+			<header className="-top-4 z-5 sticky flex justify-between items-center bg-white dark:bg-black px-4 py-3 border-border border-b rounded-md w-full">
 				<span className="font-semibold text-[11px] md:text-xs xl:text-sm">
 					{quote.quoteNumber}
 				</span>
 				<div className="flex gap-x-3">
-					<Button size="sm" variant="outline" onClick={() => window.print()}>
+					<Button size="sm" variant="outline" onClick={handlePrint}>
 						<Printer className="mr-1 size-3 md:size-3.5 xl:size-4" /> Print
 					</Button>
 					<button
@@ -35,7 +44,10 @@ const QuotePreview = ({
 				</div>
 			</header>
 			{/* Quote Document */}
-			<div className="text-[11px] md:text-xs xl:text-sm">
+			<div
+				ref={printRef}
+				className="p-2 md:p-3 xl:p-4 text-[11px] md:text-xs xl:text-sm"
+			>
 				{/* Header */}
 				<div className="flex justify-between items-start mt-4 mb-8">
 					<div>
@@ -69,7 +81,7 @@ const QuotePreview = ({
 				</div>
 
 				{/* Meta grid */}
-				<div className="gap-4 grid sm:grid-cols-2 bg-secondary/5 mb-6 p-4 rounded-xl text-[11px] md:text-xs xl:text-sm">
+				<div className="gap-4 grid sm:grid-cols-2 bg-secondary/5 dark:bg-secondary/50 mb-6 p-4 rounded-xl text-[11px] md:text-xs xl:text-sm">
 					<div className="space-y-1.5">
 						<div>
 							<span className="text-muted-foreground">Quote No:</span>{" "}
@@ -162,7 +174,7 @@ const QuotePreview = ({
 				</div>
 
 				{/* Bank Details */}
-				<div className="bg-secondary/5 p-4 rounded-xl">
+				<div className="bg-secondary/5 dark:bg-secondary/50 p-4 rounded-xl">
 					<h4 className="mb-3 font-bold text-[10px] text-muted-foreground md:text-[11px] xl:text-xs uppercase tracking-wider">
 						Payment / Bank Details
 					</h4>
