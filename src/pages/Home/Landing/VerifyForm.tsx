@@ -3,7 +3,6 @@ import { ShieldSecurity } from "iconsax-reactjs";
 import { useState } from "react";
 import { Overlay } from "#/components/Overlay";
 import { Input } from "#/components/ui/input";
-import { Skeleton } from "#/components/ui/skeleton";
 import QuotePreview from "#/pages/Admin/Quotes/QuotePreview";
 import { useQuote } from "#/services/queries";
 import QuoteNotFound from "./QuoteError";
