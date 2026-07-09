@@ -178,7 +178,7 @@ const index = () => {
 								{filtered.map((q) => (
 									<tr
 										key={q.id}
-										className="hover:bg-muted/20 border-border/30 border-b text-[11px] md:text-xs xl:text-sm transition-colors"
+										className="hover:bg-muted/20 border-border/30 border-b text-[11px] md:text-xs xl:text-sm text-nowrap transition-colors"
 									>
 										<td className="px-4 py-3">
 											<div className="flex items-center gap-x-2">

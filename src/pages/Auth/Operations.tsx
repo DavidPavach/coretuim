@@ -29,7 +29,6 @@ const Index = () => {
 		if (isSubmitting) return;
 
 		setIsSubmitting(true);
-		console.log("Is Submitting", isSubmitting);
 
 		try {
 			const email = formData.identifier.trim().toLowerCase();

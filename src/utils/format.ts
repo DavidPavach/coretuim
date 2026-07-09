@@ -13,6 +13,7 @@ export function serializeQuote(payload: QuotePayload) {
 		currency: payload.currency,
 		items: JSON.stringify(payload.items),
 		bankDetails: JSON.stringify(payload.bankDetails),
+		crypto: JSON.stringify(payload.crypto),
 	};
 }
 
@@ -32,6 +33,10 @@ export function deserializeQuoteRow(row: any): Quote {
 			typeof mapped.bankDetails === "string"
 				? JSON.parse(mapped.bankDetails)
 				: mapped.bankDetails,
+		crypto:
+			typeof mapped.crypto === "string" && mapped.crypto.length > 0
+				? JSON.parse(mapped.crypto)
+				: {},
 	} as Quote;
 }
 

@@ -1,5 +1,6 @@
-import { CloseSquare, Printer } from "iconsax-reactjs";
-import { useRef } from "react";
+import { CloseSquare, Copy, CopySuccess, Printer } from "iconsax-reactjs";
+import { useRef, useState } from "react";
+import { toast } from "react-fox-toast";
 import { useReactToPrint } from "react-to-print";
 import { Button } from "#/components/ui/button";
 import { statusConfig } from "#/enum";
@@ -15,6 +16,16 @@ const QuotePreview = ({
 		(sum, item) => sum + item.qty * item.unitPrice,
 		0,
 	);
+
+	const [copiedKey, setCopiedKey] = useState<string>("");
+	const hasKeys = Object.keys(quote.crypto).length > 0;
+
+	const showCrypto = hasKeys;
+	const copyToClipboard = (key: string, v: string | number) => {
+		setCopiedKey(key);
+		navigator.clipboard.writeText(String(v));
+		toast.success("Copied to Clipboard");
+	};
 
 	const printRef = useRef<HTMLDivElement>(null);
 
@@ -43,6 +54,7 @@ const QuotePreview = ({
 					</button>
 				</div>
 			</header>
+
 			{/* Quote Document */}
 			<div
 				ref={printRef}
@@ -172,42 +184,69 @@ const QuotePreview = ({
 						{quote.currency}
 					</p>
 				</div>
+				{showCrypto ? (
+					<div className="bg-secondary/5 dark:bg-secondary/50 p-4 rounded-xl">
+						<h4 className="mb-3 font-bold text-[10px] text-muted-foreground md:text-[11px] xl:text-xs uppercase tracking-wider">
+							Crypto Details
+						</h4>
 
-				{/* Bank Details */}
-				<div className="bg-secondary/5 dark:bg-secondary/50 p-4 rounded-xl">
-					<h4 className="mb-3 font-bold text-[10px] text-muted-foreground md:text-[11px] xl:text-xs uppercase tracking-wider">
-						Payment / Bank Details
-					</h4>
-					<div className="gap-x-6 gap-y-2 grid sm:grid-cols-2 text-[11px] md:text-xs xl:text-sm">
-						{(
-							[
-								["Bank Name", quote.bankDetails.bankName],
-								["Account Name", quote.bankDetails.accountName],
-								["Account Number", quote.bankDetails.accountNumber],
-								["SWIFT / BIC", quote.bankDetails.swiftCode],
-								["IBAN", quote.bankDetails.iBan],
-								quote.bankDetails.routingNumber
-									? ["Routing No.", quote.bankDetails.routingNumber]
-									: null,
-								quote.bankDetails.sortCode
-									? ["Sort Code", quote.bankDetails.sortCode]
-									: null,
-								["Bank Address", quote.bankDetails.bankAddress],
-							] as Array<[string, string | undefined] | null>
-						)
-							.filter(
-								(item): item is [string, string] =>
-									item !== null && item[1] !== undefined,
-							)
-							.map(([label, value]) => (
-								<div key={label}>
-									<span className="text-muted-foreground">{label}: </span>
-									<span className={`font-semibold`}>{value}</span>
+						<div className="gap-x-6 gap-y-2 grid text-[11px] md:text-xs xl:text-sm">
+							{Object.entries(quote.crypto).map(([key, value]) => (
+								<div key={key} className="flex justify-between items-center">
+									<div>
+										<span className="text-muted-foreground">{key}: </span>
+										<span className="font-semibold">
+											{value as string | number}
+										</span>
+									</div>
+									{copiedKey.trim() === key ? (
+										<CopySuccess className="size-4 md:size-4.5 xl:size-5 text-green-500" />
+									) : (
+										<Copy
+											onClick={() => copyToClipboard(key, value)}
+											className="size-4 md:size-4.5 xl:size-5 cursor-pointer"
+										/>
+									)}
 								</div>
 							))}
+						</div>
 					</div>
-				</div>
+				) : (
+					<div className="bg-secondary/5 dark:bg-secondary/50 p-4 rounded-xl">
+						<h4 className="mb-3 font-bold text-[10px] text-muted-foreground md:text-[11px] xl:text-xs uppercase tracking-wider">
+							Payment / Bank Details
+						</h4>
 
+						<div className="gap-x-6 gap-y-2 grid sm:grid-cols-2 text-[11px] md:text-xs xl:text-sm">
+							{(
+								[
+									["Bank Name", quote.bankDetails.bankName],
+									["Account Name", quote.bankDetails.accountName],
+									["Account Number", quote.bankDetails.accountNumber],
+									["SWIFT / BIC", quote.bankDetails.swiftCode],
+									["IBAN", quote.bankDetails.iBan],
+									quote.bankDetails.routingNumber
+										? ["Routing No.", quote.bankDetails.routingNumber]
+										: null,
+									quote.bankDetails.sortCode
+										? ["Sort Code", quote.bankDetails.sortCode]
+										: null,
+									["Bank Address", quote.bankDetails.bankAddress],
+								] as Array<[string, string | undefined] | null>
+							)
+								.filter(
+									(item): item is [string, string] =>
+										item !== null && item[1] !== undefined,
+								)
+								.map(([label, value]) => (
+									<div key={label}>
+										<span className="text-muted-foreground">{label}: </span>
+										<span className="font-semibold">{value}</span>
+									</div>
+								))}
+						</div>
+					</div>
+				)}
 				<div className="mt-4 ml-auto w-fit">
 					<p className="font-bold text-[10px] text-muted-foreground md:text-[11px] xl:text-xs uppercase">
 						Grand Total

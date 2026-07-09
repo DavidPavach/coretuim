@@ -126,6 +126,11 @@ export const updateQuoteFn = createServerFn({
 			updates.bankDetails = JSON.stringify(updates.bankDetails) as any;
 		}
 
+		if (updates.crypto) {
+			// biome-ignore lint/suspicious/noExplicitAny: <>
+			updates.crypto = JSON.stringify(updates.crypto) as any;
+		}
+
 		return await tablesDB.updateRow({
 			databaseId: DATABASE_ID,
 			tableId: QUOTES_COL_ID,

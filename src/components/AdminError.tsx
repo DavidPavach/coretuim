@@ -34,7 +34,7 @@ const AdminError = ({
 					<button
 						type="button"
 						onClick={onRetry}
-						className="inline-flex items-center gap-2 bg-primary hover:opacity-90 mt-6 px-5 py-3 rounded-xl font-medium text-[11px] text-primary-foreground md:text-xs xl:text-sm transition-opacity"
+						className="inline-flex items-center gap-2 bg-primary hover:opacity-90 mt-6 px-5 py-3 rounded-xl font-medium text-[11px] text-primary-foreground md:text-xs xl:text-sm transition-opacity cursor-pointer"
 					>
 						<Refresh2 className="size-4 md:size-4.5 xl:size-5" />
 						Try Again

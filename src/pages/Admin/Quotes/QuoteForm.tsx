@@ -12,6 +12,7 @@ import {
 	SelectValue,
 } from "#/components/ui/select";
 import { useCreateQuote, useUpdateQuote } from "#/services/mutations";
+import KeyValuePairEditor from "./KeyValueEditor";
 
 const emptyItem = { desc: "", qty: 1, unitPrice: 1 };
 const defaultForm = {
@@ -35,6 +36,7 @@ const defaultForm = {
 		sortCode: "",
 		amount: 0,
 	},
+	crypto: {},
 };
 
 function Field({
@@ -102,6 +104,12 @@ const QuoteForm = ({
 		0,
 	);
 
+	const setCrypto = (crypto: QuotePayload["crypto"]) =>
+		setForm((prev) => ({
+			...prev,
+			crypto,
+		}));
+
 	const updateQuoteMutation = useUpdateQuote();
 	const createQuoteMutation = useCreateQuote();
 	const handleSubmit = (e: React.SubmitEvent) => {
@@ -121,6 +129,7 @@ const QuoteForm = ({
 			currency: form.currency,
 			items: form.items,
 			bankDetails: form.bankDetails,
+			crypto: form.crypto,
 		};
 
 		if (quote) {
@@ -416,6 +425,18 @@ const QuoteForm = ({
 							/>
 						</Field>
 					</div>
+				</div>
+
+				{/* Crypto Details */}
+				<div>
+					<h3 className="mb-3 font-bold text-[10px] text-muted-foreground md:text-[11px] xl:text-xs uppercase tracking-wider">
+						Bank Details
+					</h3>
+					<KeyValuePairEditor
+						title="Crypto / Wallet Information"
+						value={form.crypto}
+						onChange={(v) => setCrypto(v)}
+					/>
 				</div>
 
 				{/* Actions */}

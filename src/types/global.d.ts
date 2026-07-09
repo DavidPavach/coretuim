@@ -27,6 +27,7 @@ declare type QuotePayload = {
 	currency: string;
 	items: QuoteItem[];
 	bankDetails: BankDetails;
+	crypto: Record<string, string | number>;
 };
 
 declare type ContactPayload = {

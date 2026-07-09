@@ -48,7 +48,7 @@ const index = () => {
 			{ data: { id } },
 			{
 				onSuccess: () => {
-					toast.success("Quote Deleted successfully");
+					toast.success("Contact was Deleted successfully");
 				},
 				onError: (error) => {
 					const message =
